@@ -1,0 +1,15 @@
+Git and GitHub Workflow Project
+
+This project demonstrates:
+- Version control
+- Branching
+- Merging
+- Conflict resolution
+- Pull requests
+- Releases
+
+Main branch update:
+This project is maintained on the main branch.
+
+New feature:
+The project now includes documentation about the Git workflow.
