@@ -1,9 +1,12 @@
 Git and GitHub Workflow Project
 
-This project demonstarates:
+This project demonstrates:
 - Version control
 - Branching
 - Merging
 - Conflict resolution
 - Pull requests
 - Releases
+
+Main branch update:
+This project is maintained on the main branch.
