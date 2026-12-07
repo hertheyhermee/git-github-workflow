@@ -1,0 +1,9 @@
+Git and GitHub Workflow Project
+
+This project demonstarates:
+- Version control
+- Branching
+- Merging
+- Conflict resolution
+- Pull requests
+- Releases
