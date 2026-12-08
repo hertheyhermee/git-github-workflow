@@ -22,24 +22,56 @@ Issues, tags, Releases, and repository hygiene.
 | Branch protection | Remaining setup | Configure protection in **Settings > Branches** for `main` |
 | Fork-and-cross-repository PR | Complete | [Fork repository](https://github.com/hertheyhermee/sftw-pkg) and [open PR #1](https://github.com/fykio/sftw-pkg/pull/1) |
 
-## Repository Setup
+## Repository Setup and Initial Commit
 
-The project was initialized with `git init` after configuring the Git identity:
+The repository was created locally, configured, and connected to its GitHub
+remote. These steps show what each command does:
+
+1. **Set commit identity.** Git records the configured name and email as the
+   author of new commits. Use your own identity when repeating these commands.
+2. **Initialize the repository.** `git init` creates the local `.git`
+   database, and `git branch -M main` sets the primary branch name.
+3. **Create and ignore files.** Add a README, source file, docs, and
+   `.gitignore`. Ignore rules keep generated, local, and secret files out of
+   version control; they do not remove files already tracked.
+4. **Review and commit.** `git status` shows untracked or changed files.
+   `git add` stages them, and `git diff --cached` lets you inspect the exact
+   snapshot that will be committed.
+5. **Connect and publish.** Add the GitHub repository as `origin`, then push
+   `main`. The `-u` option sets its upstream tracking branch.
 
 ```bash
-git config --global user.name "hertheyhermee"
-git config --global user.email "tiamiyuhayzed@gmail.com"
+# 1. Identify yourself on commits (replace with your own name and email)
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
+
+# 2. Initialize the local repository and use main as the default branch
 git init
 git branch -M main
+
+# 3–4. Add project files, review, stage, and make the initial commit
+git status
+git add README.md .gitignore docs/ src/
+git diff --cached
+git commit -m "Initial repository structure setup"
+
+# 5. Link GitHub and publish the main branch
+git remote add origin git@github.com:hertheyhermee/git-github-workflow.git
+git remote -v
+git push -u origin main
 ```
 
-Git identity is the name and email attached to local commits. `git init`
-creates the local `.git` metadata, and `git branch -M main` sets the primary
-branch name to `main`.
-
 The initial commit created the project structure, README, `.gitignore`,
-documentation, and source file. It is visible at
-[c9d516f](https://github.com/hertheyhermee/git-github-workflow/commit/c9d516f).
+documentation, and source file. See
+[initial commit c9d516f](https://github.com/hertheyhermee/git-github-workflow/commit/c9d516f)
+and the [full commit history](https://github.com/hertheyhermee/git-github-workflow/commits/main).
+
+The screenshots show the Git identity/default-branch configuration and the
+successful initial commit:
+
+![Git identity and main branch configuration](screenshots/Screenshot%202026-12-07%20at%2022.27.53.png)
+
+![Initial project commit](screenshots/Screenshot%202026-12-07%20at%2022.28.05.png)
 
 ## Staging and Atomic Commits
 
@@ -68,28 +100,47 @@ reverted independently. Major commits in this project include:
 
 ## Remote Synchronization
 
-The local repository was connected to GitHub with `origin`:
+`origin` is the nickname for this repository's GitHub remote. A push sends
+local commits to GitHub; a pull fetches remote commits and integrates them
+into the current local branch. After a successful push or pull, `git status`
+is used to confirm whether local and remote branches are in sync.
 
 ```bash
-git remote add origin git@github.com:hertheyhermee/git-github-workflow.git
+# Confirm the remote address
+git remote -v
+
+# Publish local commits to GitHub and track origin/main
 git push -u origin main
+
+# Later, download and integrate new commits from GitHub
 git pull origin main
+
+# Confirm the result
 git status
 ```
 
-`git remote -v` verifies configured remote URLs. `git push -u origin main`
-publishes local `main` commits and creates an upstream relationship.
-`git pull origin main` fetches and integrates the remote branch. `git status`
-then confirms whether the working tree and local branch are synchronized.
+For a fresh copy of the project, use `git clone <repository-url>` instead of
+`git init` and adding `origin`; cloning downloads the repository and configures
+the source remote automatically.
 
-This project also demonstrated remote synchronization while publishing a
-feature branch and merging changes:
+Remote sync was performed in both directions: the initial local `main` branch
+was pushed to GitHub, and `git pull origin main` later fetched the merged PR
+commit back into the local checkout. The command output is embedded in the
+[remote-sync evidence](#remote-sync-and-push-evidence) below.
+
+The feature branch was also published separately so GitHub could compare it
+with `main`:
 
 ```bash
 git push -u origin feature/add-workflow-guide
+```
+
+After the Pull Request was merged on GitHub, the local branch was updated:
+
+```bash
 git switch main
 git pull origin main
-git push origin main
+git status
 ```
 
 ## Repository Structure
@@ -180,18 +231,30 @@ Use short, descriptive commit subjects that state one change, such as:
 ## GitHub Collaboration
 
 Pull Request [#1](https://github.com/hertheyhermee/git-github-workflow/pull/1)
-demonstrates same-repository collaboration:
+demonstrates the complete same-repository review and merge workflow:
 
-1. The feature branch was pushed to `origin`.
-2. GitHub compared `feature/add-workflow-guide` against `main`.
-3. The PR showed five commits and three changed files for review.
-4. GitHub confirmed that the branches had no merge conflicts.
-5. The PR was merged and closed.
-6. `main` was pulled locally so the merge commit matched the remote branch.
+1. **Create isolated work:** create `feature/add-workflow-guide` from `main`,
+   make focused changes, and commit them on the feature branch.
+2. **Publish the branch:** run
+   `git push -u origin feature/add-workflow-guide`. This makes the work
+   available to GitHub without changing `main`.
+3. **Open a Pull Request:** select `main` as the base branch and
+   `feature/add-workflow-guide` as the compare branch. The base is where the
+   change will go; compare is where the change comes from.
+4. **Review:** inspect the PR description, changed files, commits, checks,
+   and merge status. Review comments and requested changes before integration.
+5. **Merge:** once ready, merge the PR. GitHub records the integration in
+   `main` and closes the PR.
+6. **Synchronize locally:** run `git switch main`, then
+   `git pull origin main`. Check `git status` and `git log` to confirm that the
+   local branch contains the GitHub merge commit.
 
-The result is merge commit
+PR #1 was merged. It contained five commits and three changed files; GitHub
+reported no conflicts before merge. The merge commit is
 [`3ecc614`](https://github.com/hertheyhermee/git-github-workflow/commit/3ecc614).
-The feature branch was successfully integrated into `main`.
+The local sync was captured in the terminal evidence below. The step-by-step
+branch workflow is also documented in
+[docs/branching-strategy.md](docs/branching-strategy.md).
 
 Issue [#2](https://github.com/hertheyhermee/git-github-workflow/issues/2)
 tracks repository documentation work and its acceptance criteria.
@@ -231,7 +294,35 @@ unauthorized or unreviewed direct merges from bypassing the review workflow.
 
 The [screenshots directory](screenshots/) contains terminal and GitHub evidence
 for repository setup, identity configuration, commits, branching, conflict
-resolution, Pull Requests, the Issue, and the Release.
+resolution, remote synchronization, Pull Requests, the Issue, and the Release.
+The key terminal evidence is embedded here so the push, pull, and merge results
+are visible directly in this README.
+
+### Remote sync and push evidence
+
+The terminal shows the configured GitHub remote and the successful first push
+of `main` (`[new branch] main -> main`):
+
+![Successful push of main to GitHub](screenshots/Screenshot%202026-12-07%20at%2022.52.26.png)
+
+After PR #1 was merged on GitHub, `git pull origin main` fetched the remote
+merge commit, and the local log showed `main` and `origin/main` at the merge:
+
+![Pulling and synchronizing the merged main branch](screenshots/Screenshot%202026-12-07%20at%2023.34.43.png)
+
+### Pull Request and collaboration evidence
+
+The feature branch push output includes GitHub's Pull Request creation URL:
+
+![Push feature branch and GitHub PR URL](screenshots/Screenshot%202026-12-07%20at%2023.29.59.png)
+
+This screenshot shows the Pull Request successfully merged and closed:
+
+![Merged and closed Pull Request](screenshots/Screenshot%202026-12-07%20at%2023.31.46.png)
+
+The separate fork contribution's PR is still open for upstream review:
+[fykio/sftw-pkg#1](https://github.com/fykio/sftw-pkg/pull/1). Its screenshot
+evidence is linked in the fork contribution section below.
 
 Key evidence:
 
