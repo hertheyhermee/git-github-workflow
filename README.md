@@ -20,7 +20,7 @@ Issues, tags, Releases, and repository hygiene.
 | GitHub Issue | Complete | [Issue #2](https://github.com/hertheyhermee/git-github-workflow/issues/2) |
 | Tag and Release | Complete | [Tag v1.0.0](https://github.com/hertheyhermee/git-github-workflow/releases/tag/v1.0.0) |
 | Branch protection | Remaining setup | Configure protection in **Settings > Branches** for `main` |
-| Fork-and-cross-repository PR | Remaining setup | Fork the repository and open a PR from the fork |
+| Fork-and-cross-repository PR | Complete | [Fork repository](https://github.com/hertheyhermee/sftw-pkg) and [open PR #1](https://github.com/fykio/sftw-pkg/pull/1) |
 
 ## Repository Structure
 
@@ -116,22 +116,25 @@ Use short, descriptive commit subjects that state one change, such as:
 - Release [v1.0.0](https://github.com/hertheyhermee/git-github-workflow/releases/tag/v1.0.0)
   publishes the first project release.
 
-To complete the fork requirement:
+## Fork-and-Pull-Request Collaboration
 
-1. Click **Fork** on the repository page.
-2. Clone the fork, add the original repository as `upstream`, and create a
-   feature branch in the fork.
-3. Push the branch to the fork.
-4. Open a Pull Request from `fork-owner:feature-branch` to
-   `hertheyhermee:main`.
-5. Merge and update the fork:
+The fork-and-Pull-Request model was also demonstrated with the
+[software package repository](https://github.com/fykio/sftw-pkg):
 
-```bash
-git fetch upstream
-git switch main
-git merge upstream/main
-git push origin main
-```
+- [My fork](https://github.com/hertheyhermee/sftw-pkg)
+- Forked repository: `hertheyhermee/sftw-pkg`
+- Contribution: added a README
+- Contribution commit:
+  [`ad66091`](https://github.com/hertheyhermee/sftw-pkg/commit/ad66091)
+- Pull Request:
+  [fykio/sftw-pkg#1](https://github.com/fykio/sftw-pkg/pull/1)
+- Pull Request status: open
+- Source: `hertheyhermee:main`
+- Target: `fykio:sftw-pkg/main`
+
+The contribution was performed by forking the upstream repository, adding the
+fork as a remote, committing the README change in the fork, pushing `main` to
+the fork, and opening a Pull Request from `hertheyhermee:main` to `fykio:main`.
 
 ## Branch Protection
 
@@ -158,3 +161,11 @@ Key evidence:
 - [Merged Pull Request](screenshots/Screenshot%202026-12-07%20at%2023.31.46.png)
 - [GitHub Issue](screenshots/Screenshot%202026-12-07%20at%2023.43.07.png)
 - [Release v1.0.0](screenshots/Screenshot%202026-12-07%20at%2023.49.01.png)
+
+### Fork Contribution Evidence
+
+- [Create a fork](screenshots/Screenshot%202026-12-08%20at%2000.09.25.png)
+- [Forked repository](screenshots/Screenshot%202026-12-08%20at%2000.10.00.png)
+- [Contribution commit in the fork](screenshots/Screenshot%202026-12-08%20at%2000.20.59.png)
+- [Pull Request comparison](screenshots/Screenshot%202026-12-08%20at%2000.21.59.png)
+- [Open Pull Request](screenshots/Screenshot%202026-12-08%20at%2000.22.30.png)
