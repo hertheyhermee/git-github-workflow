@@ -22,6 +22,76 @@ Issues, tags, Releases, and repository hygiene.
 | Branch protection | Remaining setup | Configure protection in **Settings > Branches** for `main` |
 | Fork-and-cross-repository PR | Complete | [Fork repository](https://github.com/hertheyhermee/sftw-pkg) and [open PR #1](https://github.com/fykio/sftw-pkg/pull/1) |
 
+## Repository Setup
+
+The project was initialized with `git init` after configuring the Git identity:
+
+```bash
+git config --global user.name "hertheyhermee"
+git config --global user.email "tiamiyuhayzed@gmail.com"
+git init
+git branch -M main
+```
+
+Git identity is the name and email attached to local commits. `git init`
+creates the local `.git` metadata, and `git branch -M main` sets the primary
+branch name to `main`.
+
+The initial commit created the project structure, README, `.gitignore`,
+documentation, and source file. It is visible at
+[c9d516f](https://github.com/hertheyhermee/git-github-workflow/commit/c9d516f).
+
+## Staging and Atomic Commits
+
+The index, or staging area, is the intermediate state between working files
+and the next commit. Selective staging was performed with `git add`, followed
+by `git diff --cached` to review the exact staged changes before committing.
+
+```bash
+git status
+git diff
+git add <specific-file>
+git diff --cached
+git commit -m "A descriptive atomic change"
+```
+
+An atomic commit contains one focused change that can be understood and
+reverted independently. Major commits in this project include:
+
+| Commit | Purpose |
+|---|---|
+| [`9705986`](https://github.com/hertheyhermee/git-github-workflow/commit/9705986) | Add project overview and ignore files |
+| [`a9e4f31`](https://github.com/hertheyhermee/git-github-workflow/commit/a9e4f31) | Add project documentation feature |
+| [`ef7ed83`](https://github.com/hertheyhermee/git-github-workflow/commit/ef7ed83) | Resolve the feature-versus-main conflict |
+| [`ea542eb`](https://github.com/hertheyhermee/git-github-workflow/commit/ea542eb) | Document feature branch workflow |
+| [`bee7230`](https://github.com/hertheyhermee/git-github-workflow/commit/bee7230) | Document conflict resolution |
+
+## Remote Synchronization
+
+The local repository was connected to GitHub with `origin`:
+
+```bash
+git remote add origin git@github.com:hertheyhermee/git-github-workflow.git
+git push -u origin main
+git pull origin main
+git status
+```
+
+`git remote -v` verifies configured remote URLs. `git push -u origin main`
+publishes local `main` commits and creates an upstream relationship.
+`git pull origin main` fetches and integrates the remote branch. `git status`
+then confirms whether the working tree and local branch are synchronized.
+
+This project also demonstrated remote synchronization while publishing a
+feature branch and merging changes:
+
+```bash
+git push -u origin feature/add-workflow-guide
+git switch main
+git pull origin main
+git push origin main
+```
+
 ## Repository Structure
 
 ```text
@@ -109,12 +179,26 @@ Use short, descriptive commit subjects that state one change, such as:
 
 ## GitHub Collaboration
 
-- Pull Request [#1](https://github.com/hertheyhermee/git-github-workflow/pull/1)
-  is the verified merged PR and contains `3 file changes`.
-- Issue [#2](https://github.com/hertheyhermee/git-github-workflow/issues/2)
-  documents repository improvements.
-- Release [v1.0.0](https://github.com/hertheyhermee/git-github-workflow/releases/tag/v1.0.0)
-  publishes the first project release.
+Pull Request [#1](https://github.com/hertheyhermee/git-github-workflow/pull/1)
+demonstrates same-repository collaboration:
+
+1. The feature branch was pushed to `origin`.
+2. GitHub compared `feature/add-workflow-guide` against `main`.
+3. The PR showed five commits and three changed files for review.
+4. GitHub confirmed that the branches had no merge conflicts.
+5. The PR was merged and closed.
+6. `main` was pulled locally so the merge commit matched the remote branch.
+
+The result is merge commit
+[`3ecc614`](https://github.com/hertheyhermee/git-github-workflow/commit/3ecc614).
+The feature branch was successfully integrated into `main`.
+
+Issue [#2](https://github.com/hertheyhermee/git-github-workflow/issues/2)
+tracks repository documentation work and its acceptance criteria.
+
+Release [v1.0.0](https://github.com/hertheyhermee/git-github-workflow/releases/tag/v1.0.0)
+publishes the first project release. It was created after the annotated tag
+was pushed to GitHub.
 
 ## Fork-and-Pull-Request Collaboration
 
@@ -138,9 +222,10 @@ the fork, and opening a Pull Request from `hertheyhermee:main` to `fykio:main`.
 
 ## Branch Protection
 
-In **Settings > Branches**, add a branch protection rule for `main`. Require
-Pull Requests, approvals where appropriate, and passing status checks before
-merging. Do not merge directly around the rule.
+Branch protection is documented as a remaining repository setting. In
+**Settings > Branches**, add a rule for `main` and require Pull Requests,
+appropriate approvals, and passing status checks before merging. This prevents
+unauthorized or unreviewed direct merges from bypassing the review workflow.
 
 ## Evidence
 
@@ -152,13 +237,19 @@ Key evidence:
 
 - [Repository creation](screenshots/Screenshot%202026-12-07%20at%2022.04.59.png)
 - [Repository initialization](screenshots/Screenshot%202026-12-07%20at%2022.13.48.png)
+- [Global Git identity configuration](screenshots/Screenshot%202026-12-07%20at%2022.27.53.png)
 - [Main branch setup](screenshots/Screenshot%202026-12-07%20at%2022.27.53.png)
+- [Remote origin and first push](screenshots/Screenshot%202026-12-07%20at%2022.52.26.png)
 - [Staging and `.gitignore`](screenshots/Screenshot%202026-12-07%20at%2022.59.00.png)
 - [Committed project overview](screenshots/Screenshot%202026-12-07%20at%2023.00.31.png)
 - [Feature branch workflow](screenshots/Screenshot%202026-12-07%20at%2023.03.45.png)
 - [Merge conflict](screenshots/Screenshot%202026-12-07%20at%2023.10.45.png)
+- [Conflict resolved and committed](screenshots/Screenshot%202026-12-07%20at%2023.14.32.png)
+- [Feature branch pushed and PR created](screenshots/Screenshot%202026-12-07%20at%2023.29.59.png)
+- [Remote `main` synchronized](screenshots/Screenshot%202026-12-07%20at%2023.34.43.png)
 - [Pull Request creation](screenshots/Screenshot%202026-12-07%20at%2023.30.59.png)
 - [Merged Pull Request](screenshots/Screenshot%202026-12-07%20at%2023.31.46.png)
+- [Annotated tag and merge release flow](screenshots/Screenshot%202026-12-07%20at%2023.53.19.png)
 - [GitHub Issue](screenshots/Screenshot%202026-12-07%20at%2023.43.07.png)
 - [Release v1.0.0](screenshots/Screenshot%202026-12-07%20at%2023.49.01.png)
 
